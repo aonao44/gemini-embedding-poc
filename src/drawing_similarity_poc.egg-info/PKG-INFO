@@ -1,0 +1,72 @@
+Metadata-Version: 2.4
+Name: drawing-similarity-poc
+Version: 0.1.0
+Summary: PoC for multimodal drawing similarity search with Gemini Embedding 2 and ChromaDB
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: chromadb>=1.0.0
+Requires-Dist: google-genai>=1.33.0
+Requires-Dist: pillow>=10.4.0
+Requires-Dist: pymupdf>=1.25.0
+Requires-Dist: python-dotenv>=1.0.1
+Requires-Dist: streamlit>=1.44.0
+Provides-Extra: dev
+Requires-Dist: pytest>=8.3.5; extra == "dev"
+
+# 類似図面検索 PoC
+
+Gemini Embedding 2 と ChromaDB を使って、工業図面の類似検索を行う PoC です。Streamlit 上で図面登録、検索、参照図面と候補図面の視覚比較を行えます。
+
+## セットアップ
+
+1. 仮想環境を作成します。
+2. 依存関係をインストールします。
+3. `.env` に `GEMINI_API_KEY` を設定します。
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e .[dev]
+```
+
+`.env.example`:
+
+```env
+GEMINI_API_KEY=your_api_key_here
+```
+
+## 起動
+
+```bash
+streamlit run app.py
+```
+
+## 主な機能
+
+- 同梱サンプルデータの初期セットアップ
+- 登録データの全リセット
+- 現在のフォルダ内容を基準にした再構築
+- PNG / JPEG / PDF の単体登録
+- アップロード図面または登録済み図面を参照図面として類似検索
+- `左: 参照図面 / 右: 類似候補一覧` の比較 UI
+- 上位件数 `3 / 5 / 10` の切り替え
+
+## ディレクトリ
+
+- `src/drawing_poc/`: アプリケーション本体
+- `tests/`: ユニットテスト
+- `data/chroma/`: ChromaDB 永続化先
+- `data/uploads/`: アップロード・登録ファイル保存先
+- `工業図面_トリム・シール部品/`: 初期検証データ
+
+## テスト
+
+```bash
+pytest
+```
+
+## 制約
+
+- `gemini-embedding-2-preview` は Public Preview 前提です
+- 埋め込みは `gemini-embedding-2-preview` のみを使用します
+- PDF 対応コードは含めていますが、手元データでは未検証です

@@ -1,0 +1,17 @@
+.env
+.venv/
+.DS_Store
+__pycache__/
+.pytest_cache/
+.streamlit/
+data/chroma/
+data/uploads/
+*.pyc
+調査/invalid_samples/
+*.mp4
+test.py
+test_image.py
+video-step-*.png
+video-slides.txt
+e2e-current-viewport.png
+e2e-oil-seal-top5.png

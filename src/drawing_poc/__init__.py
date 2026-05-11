@@ -1,0 +1,2 @@
+"""Drawing similarity PoC package."""
+
